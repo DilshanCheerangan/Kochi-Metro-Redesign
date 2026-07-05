@@ -1,0 +1,415 @@
+@import './variables.css';
+@import './animations.css';
+@import './pages-shared.css';
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  /* ONE rich dark gradient — fixed so it persists across scroll */
+  background: var(--site-bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.65;
+  font-size: var(--text-body);
+  overflow-x: hidden;
+}
+
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--trans-fast), opacity var(--trans-fast);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1; /* above body::before gradient orbs */
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Section utilities ──────────────────────────────────── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--kmrl-teal);
+  margin-bottom: var(--space-md);
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--kmrl-teal);
+  border-radius: var(--radius-full);
+}
+
+.section-title {
+  font-size: var(--text-h2);
+  color: var(--kerala-deep);
+  margin-bottom: var(--space-lg);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  font-size: var(--text-h2);
+  margin: 0;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn-primary,
+.btn-outline,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.01em;
+  transition: transform var(--trans-fast), box-shadow var(--trans-fast), background var(--trans-fast), color var(--trans-fast), border-color var(--trans-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--kmrl-teal) 0%, var(--kmrl-teal-dark) 100%);
+  color: var(--white);
+  box-shadow: var(--shadow-teal);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(0, 168, 181, 0.32);
+  color: var(--white);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--kmrl-teal);
+  border: 1.5px solid var(--kmrl-teal);
+}
+
+.btn-outline:hover {
+  background: var(--kmrl-teal-subtle);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* ── Form inputs ────────────────────────────────────────── */
+.input-base {
+  height: 52px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--ink-200);
+  padding: 0 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  background: var(--white);
+  transition: border-color var(--trans-fast), box-shadow var(--trans-fast);
+  outline: none;
+  width: 100%;
+}
+
+.input-base:focus {
+  border-color: var(--kmrl-teal);
+  box-shadow: 0 0 0 4px var(--kmrl-teal-glow);
+}
+
+/* ── Badges ─────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Cards — Apple Liquid Glass ───────────────────────── */
+
+/* Universal liquid glass card */
+.glass-card {
+  background: var(--glass-clear);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow:
+    var(--glass-shine),
+    var(--glass-shadow);
+  transition:
+    transform var(--trans-base),
+    box-shadow var(--trans-base),
+    border-color var(--trans-base),
+    background var(--trans-base);
+}
+
+.glass-card:hover {
+  background: var(--glass-clear-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow:
+    var(--glass-shine-strong),
+    var(--glass-shadow-lg),
+    0 0 0 1px var(--kmrl-teal-subtle);
+  transform: translateY(-3px);
+}
+
+/* Light-background cards (for light page sections) */
+.card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    0 4px 24px rgba(0,0,0,0.06),
+    0 1px 4px rgba(0,0,0,0.04);
+  transition:
+    transform var(--trans-base),
+    box-shadow var(--trans-base),
+    border-color var(--trans-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    0 12px 36px rgba(0,0,0,0.1),
+    0 0 0 1px rgba(0,168,181,0.15);
+  border-color: rgba(0,168,181,0.25);
+}
+
+.card-interactive:hover {
+  border-color: rgba(0,168,181,0.35);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,168,181,0.2);
+}
+
+
+/* ── Page heroes (inner pages) ────────────────────── */
+.page-hero,
+.small-hero,
+.sustain-hero {
+  position: relative;
+  overflow: hidden;
+  /* Massive top padding to clear the floating top navbar while background bleeds up! */
+  padding: 9rem 0 4rem;
+  text-align: center;
+  color: var(--text-primary);
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 100%, rgba(0, 194, 209, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 20%, rgba(143, 179, 57, 0.1) 0%, transparent 55%),
+    linear-gradient(160deg, var(--white) 0%, #F1F5F9 45%, var(--kerala-cream) 100%);
+}
+
+.page-hero::before,
+.small-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0;
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+.ticketing-hero::before {
+  background-image:
+    url("../assets/tree-bg.svg"),
+    url("../assets/metro-train-bg.svg"),
+    url("../assets/kochi-skyline-bg.svg"),
+    radial-gradient(circle, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 250px 250px, 700px auto, 1200px 250px, 28px 28px;
+  background-position: 5% calc(100% + 60px), -800px calc(100% + 5px), center bottom, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat;
+  animation: moveTrain 30s linear infinite;
+}
+
+
+
+.page-hero .container,
+.small-hero .container,
+.sustain-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--kerala-deep);
+  margin-bottom: var(--space-md);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.page-subtitle {
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin: 0 auto var(--space-xl);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.sustain-hero {
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 100%, rgba(42, 157, 143, 0.15) 0%, transparent 60%),
+    linear-gradient(160deg, #F1F5F9 0%, var(--kerala-cream) 100%);
+}
+
+/* Hero background variants */
+.careers-hero {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 100%, rgba(0, 194, 209, 0.15) 0%, transparent 60%),
+    url("../assets/ripples-bg.svg"),
+    linear-gradient(160deg, var(--white) 0%, #F1F5F9 100%) !important;
+  background-size: auto, cover, auto !important;
+  background-position: center, center, center !important;
+}
+
+.transparency-hero {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 100%, rgba(0, 194, 209, 0.1) 0%, transparent 60%),
+    url("../assets/blueprint-bg.svg"),
+    linear-gradient(160deg, var(--white) 0%, #F1F5F9 100%) !important;
+  background-size: auto, 900px 200px, auto !important;
+  background-position: center, center, center !important;
+  background-repeat: no-repeat, repeat, no-repeat !important;
+  opacity: 0.9;
+}
+
+
+
+/* ── Filter pills (shared) ──────────────────────────────── */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  justify-content: center;
+}
+
+.filter-pill {
+  padding: 0.5rem 1.125rem;
+  border-radius: var(--radius-full);
+  background: var(--white);
+  color: var(--ink-700);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: var(--trans-fast);
+  border: 1.5px solid var(--ink-200);
+}
+
+.filter-pill:hover {
+  border-color: var(--kmrl-teal);
+  color: var(--kmrl-teal);
+}
+
+.filter-pill.active {
+  background: var(--kmrl-teal);
+  color: var(--white);
+  border-color: var(--kmrl-teal);
+  box-shadow: var(--shadow-teal);
+}
+
+/* ── Text utilities ─────────────────────────────────────── */
+.text-white { color: var(--white); }
+.text-light { color: rgba(255, 255, 255, 0.75); }
+
+@media (max-width: 768px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

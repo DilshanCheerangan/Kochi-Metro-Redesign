@@ -1,0 +1,235 @@
+.home-map-container {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(0, 168, 181, 0.15) 0%, transparent 60%),
+    var(--kerala-deep);
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-4xl) 0 var(--space-2xl);
+  min-height: 680px;
+}
+
+.map-header {
+  margin-bottom: var(--space-2xl);
+  text-align: center;
+}
+
+.map-header h2 {
+  color: var(--white);
+  font-size: var(--text-h2);
+  margin-bottom: var(--space-sm);
+}
+
+.map-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--text-body);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.map-scroll-area {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kmrl-teal) rgba(255,255,255,0.1);
+  /* Extra bottom padding so bottom-positioned labels aren't clipped */
+  padding-bottom: 60px;
+}
+
+.map-scroll-area:active {
+  cursor: grabbing;
+}
+
+.interactive-svg-map {
+  /* Wide enough to contain all 25 stations at generous spacing */
+  min-width: 1200px;
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  display: block;
+  margin: 0 auto;
+  overflow: visible; /* allow labels outside viewBox to show */
+}
+
+/* Map Lines */
+.map-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.main-line {
+  stroke: var(--kmrl-teal);
+  stroke-width: 6;
+}
+
+.branch-line {
+  stroke: var(--kmrl-teal);
+  stroke-width: 5;
+  stroke-dasharray: 10 6;
+  opacity: 0.75;
+}
+
+/* Station Nodes */
+.station-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.station-interchange {
+  fill: var(--kerala-deep);
+  stroke: var(--white);
+  stroke-width: 2.5;
+}
+
+.station-water-bg {
+  fill: rgba(27, 108, 168, 0.25);
+  stroke: var(--kerala-water);
+  stroke-width: 1.5;
+}
+
+.station-dot {
+  fill: var(--white);
+  stroke: var(--kmrl-teal);
+  stroke-width: 3;
+  cursor: pointer;
+}
+
+/* Colour dot on hover/active — NO transform (prevents SVG vibration) */
+.station-node:hover .station-dot,
+.station-node.active .station-dot {
+  fill: var(--kmrl-teal);
+}
+
+/* Active ring */
+.station-active-ring {
+  fill: none;
+  stroke: var(--kmrl-teal);
+  stroke-width: 2;
+  opacity: 0.4;
+}
+
+/* Train icon */
+.train-icon-group rect,
+.train-icon-group circle {
+  /* SVG native — no CSS animation needed */
+}
+
+/* ── Station Labels ─────────────────────────────────────────────────────── */
+/* Pure SVG <text> — no rect badges, no overflow issues */
+
+.station-name {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  fill: var(--white);
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--kerala-deep);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.station-code {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--kmrl-teal);
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--kerala-deep);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Highlight on hover/active (parent SVG g → child text) */
+.station-node:hover .station-name,
+.station-node.active .station-name {
+  fill: var(--white);
+}
+
+.station-node:hover .station-code,
+.station-node.active .station-code {
+  fill: var(--kmrl-teal-light, #4de8ea);
+}
+
+/* ── Legend ─────────────────────────────────────────────────────────────── */
+.map-legend {
+  position: absolute;
+  bottom: 24px;
+  left: var(--container-padding);
+  background: rgba(10, 46, 53, 0.9);
+  backdrop-filter: blur(12px);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.legend-item {
+  color: var(--white);
+  font-size: var(--text-xs);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.leg-line { width: 20px; height: 3px; border-radius: 2px; }
+.leg-line.main { background: var(--kmrl-teal); }
+.leg-line.branch {
+  background: none;
+  border-top: 3px dashed var(--kmrl-teal);
+  height: 0;
+  opacity: 0.75;
+}
+
+.leg-dot { width: 12px; height: 12px; border-radius: 50%; }
+.leg-dot.interchange { border: 2px solid var(--white); background: transparent; }
+.leg-dot.water { background: rgba(27, 108, 168, 0.5); border: 1px solid var(--kerala-water); }
+
+/* ── Glassmorphism Overlays ─────────────────────────────────────────────────────────────── */
+.glass-box {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15) !important;
+}
+
+.glass-map-tooltip {
+  background: rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2) !important;
+  border-radius: 16px !important;
+  color: var(--ink-900) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.glass-map-tooltip::before {
+  display: none !important; /* Hide standard Leaflet tooltip arrow */
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .floating-map-header {
+    top: 10px !important;
+    right: 10px !important;
+    left: 10px !important;
+    max-width: none !important;
+    padding: 15px !important;
+  }
+
+  .map-legend {
+    left: 10px !important;
+    bottom: 20px !important;
+    padding: 10px !important;
+  }
+}
